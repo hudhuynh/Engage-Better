@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --primary: #003057;
+  --primary-foreground: #ffffff;
+  --accent: #B3A369;
+  --accent-foreground: #ffffff;
+  --muted-foreground: #94a3b8;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #003057;
+  --card: #ffffff;
+  --chat-user: #003057;
+  --chat-user-fg: #ffffff;
+  --chat-bot: #f1f5f9;
+  --chat-bot-fg: #1e293b;
+}
