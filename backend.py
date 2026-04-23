@@ -1,12 +1,14 @@
+import os
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from groq import Groq
 import json
-import os
 import re
 
-client = Groq(api_key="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")
+load_dotenv()
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 with open(os.path.join(os.path.dirname(__file__), "src/clubs.json"), "r") as f:
     clubs = json.load(f)
@@ -66,8 +68,9 @@ def format_clubs_for_context(matched_clubs: list) -> str:
     lines = []
     for club in matched_clubs:
         desc = re.sub(r'<[^>]+>', '', club.get('description') or club.get('summary', ''))
+        link = f"https://gatech.campuslabs.com/engage/organization/{club.get('websiteKey', '')}"
         lines.append(
-            f"- **{club['name']}** ({', '.join(club['categories'])}): {desc[:400]}"
+            f"- **{club['name']}** ({', '.join(club['categories'])}): {desc[:400]} [Engage Page]({link})"
         )
     return "\n".join(lines)
 
@@ -93,7 +96,7 @@ async def chat(req: ChatRequest):
 
 Student's question: {req.message}
 
-Recommend the best matching clubs from the list above. If none are a great fit, say so honestly and suggest browsing https://gatech.campuslabs.com/engage/organizations."""
+Recommend the best matching clubs from the list above including their Engage page links. If none are a great fit, say so honestly and suggest browsing https://gatech.campuslabs.com/engage/organizations."""
     else:
         system = "You are Engage Aid, a helpful assistant for Georgia Tech students looking for clubs on GT Engage."
         user = f"""The student asked: {req.message}
